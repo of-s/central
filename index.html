@@ -5183,10 +5183,12 @@ function setVerAluno(on){ window.__verAluno=!!on;
     var notAdm='('+ADMIN_EMAILS.map(function(e){return '"'+e+'"';}).join(',')+')';
     var qL=sb.from('logs').select('email,criado_em').eq('evento','login').gte('criado_em',iniISO); try{ qL=qL.not('email','in',notAdm); }catch(e){}
     qL=qL.then(function(r){return (r&&r.data)||[];},function(){return [];});
+    var ini2=new Date(ini); ini2.setDate(ini2.getDate()-7); var qL2=sb.from('logs').select('email').eq('evento','login').gte('criado_em',ini2.toISOString()).lt('criado_em',iniISO); try{ qL2=qL2.not('email','in',notAdm); }catch(e){} qL2=qL2.then(function(r){return (r&&r.data)||[];},function(){return [];});
     var qU=new Promise(function(_ok){ _usoAll(function(){ return sb.from('uso').select('ferramenta,user_id,criado_em').is('etapa',null).gte('criado_em',iniISO); }, function(d){ _ok(d||[]); }); });
     var qC=sb.from('copias').select('produto,titulo,criado_em').gte('criado_em',iniISO).then(function(r){return (r&&r.data)||[];},function(){return [];});
     var qP=sb.from('profiles').select('nome,email,status,criado_em,cidade,uf,role').then(function(r){return (r&&r.data)||[];},function(){return [];});
-    Promise.all([qL,qU,qC,qP]).then(function(res){ var L=res[0],U=res[1],C=res[2],P=res[3];
+    Promise.all([qL,qU,qC,qP,qL2]).then(function(res){ var L=res[0],U=res[1],C=res[2],P=res[3];
+      var prevSet={}; (res[4]||[]).forEach(function(x){ var e=(x.email||'').toLowerCase(); if(e) prevSet[e]=1; }); var pessoasAnt=Object.keys(prevSet).length;
       var WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
       var days=[]; for(var i=6;i>=0;i--){ var dd=new Date(); dd.setHours(0,0,0,0); dd.setDate(dd.getDate()-i); days.push({key:dd.getFullYear()+'-'+_z2(dd.getMonth()+1)+'-'+_z2(dd.getDate()), lb:WD[dd.getDay()], n:0}); }
       var lastByEmail={}; L.forEach(function(x){ var e=(x.email||'').toLowerCase(); var dt=new Date(x.criado_em); var k=dt.getFullYear()+'-'+_z2(dt.getMonth()+1)+'-'+_z2(dt.getDate()); days.forEach(function(d){ if(d.key===k)d.n++; }); if(e){ lastByEmail[e]=(lastByEmail[e]||0)+1; } });
@@ -5201,7 +5203,7 @@ function setVerAluno(on){ window.__verAluno=!!on;
       function money(){}
       var maxDay=Math.max(1,Math.max.apply(null,days.map(function(d){return d.n;})));
       var kpi=function(v,l){ return "<div style='flex:1 1 0;background:#f4f7f5;border:1px solid #dde4e1;border-radius:12px;padding:12px 8px;text-align:center'><div style='font:800 24px/1 Sora,Arial;color:#0e9a5a'>"+v+"</div><div style='font:600 10.5px/1.25 Inter,Arial;color:#5c6a64;margin-top:5px'>"+l+"</div></div>"; };
-      var kpis="<div style='display:flex;gap:10px;margin:0 0 20px'>"+kpi(totAcessos,'Acessos')+kpi(pessoasAtivas,'Pessoas ativas')+kpi(novos,'Novos alunos')+kpi(totCop,'Abordagens copiadas')+"</div>";
+      var kpis="<div style='display:flex;gap:10px;margin:0 0 20px'>"+kpi(totAcessos,'Acessos')+kpi(pessoasAtivas,'Pessoas ativas<br>(semana anterior: '+pessoasAnt+')')+kpi(novos,'Novos alunos')+kpi(totCop,'Abordagens copiadas')+"</div>";
       var week="<div style='display:flex;align-items:flex-end;gap:8px;height:92px;padding:4px 2px 0;border-bottom:1px solid #e0e5e2;margin-bottom:4px'>"+days.map(function(d){ var h=Math.round(d.n/maxDay*78); return "<div style='flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%'><div style='font:700 10px/1 Inter,Arial;color:#2a3b35'>"+d.n+"</div><div style='width:70%;height:"+h+"px;background:linear-gradient(180deg,#45F381,#17CFE4);border-radius:5px 5px 0 0'></div><div style='font:700 10px/1 Inter,Arial;color:#6b7a76'>"+d.lb+"</div></div>"; }).join('')+"</div>";
       function miniRows(arr){ if(!arr.length) return "<div style='color:#8fa1ac;padding:4px 2px'>Sem dados ainda.</div>"; var mx=Math.max(1,arr[0][1]); return arr.map(function(e){ var w=Math.round(e[1]/mx*100); return "<div style='display:flex;align-items:center;gap:10px;margin:7px 0'><span style='flex:1 1 auto;font:600 12.5px/1.3 Inter,Arial;color:#20302b;min-width:0'>"+esc(e[0])+"</span><span style='flex:0 0 120px;height:8px;background:#e6ebe8;border-radius:5px;overflow:hidden'><i style='display:block;height:100%;width:"+w+"%;background:#25E27C;border-radius:5px'></i></span><span style='flex:0 0 40px;text-align:right;font:700 12px/1 Inter,Arial;color:#2a3b35'>"+e[1]+"</span></div>"; }).join(''); }
       var H3=function(t){ return "<h3 style='font:800 13.5px/1 Inter,Arial;color:#0e1316;margin:18px 0 9px'>"+t+"</h3>"; };
