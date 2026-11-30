@@ -757,8 +757,8 @@ document.getElementById('enter').onclick=tryPass;
 document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')tryPass()});
 let state={seg:'pf', banco:'todas', openFam:null, open:null, apres:false, apresSel:0, q:'', caronaSel:{}, favOpen:false, sugOpen:false};
 const FAM_ICON={"Conta e Relacionamento":"🏦","Consignado":"💰","Crédito":"💵","Cartões":"💳","Benefícios":"🎁","Financiamento":"🚗","Consórcio":"🔑","Investimentos":"📈","Previdência":"🎓","Seguros":"🛡️","Capitalização":"🎟️","Câmbio e Internacional":"🌎","Recuperação de Dívidas":"🤝","Contas e Recebimento":"🏢","Cartões Empresariais":"💳","Crédito Empresarial":"💼","Investimentos PJ":"📈","Câmbio e Exterior":"🌎","Consórcio Empresarial":"🔑","Proteção Empresarial":"🛡️","Folha e Relacionamento":"📋"};
-/* Fim de Ano (sazonal): aparece ate 15/01/2027 e some sozinho depois */
-try{ if(new Date()<new Date('2027-01-16T00:00:00-03:00')){ FAM_ORDER.unshift("🎄 Fim de Ano"); try{FAM_ICON["🎄 Fim de Ano"]='🎄';}catch(e){} DATA.produtos.push.apply(DATA.produtos,[{"id": "fa1", "nome": "Consignado de fim de ano", "emoji": "💰", "familia": "🎄 Fim de Ano", "ord": 1, "scripts": [{"tag": "Janeiro sem parcela (INSS)", "ico": "🎄", "raw": "{{NOME}}, boa tarde! Tudo bem?\n\nSabemos que *dezembro pesa no orçamento*, com presentes, ceia e as contas de janeiro chegando.\n\nPor isso, temos uma *condição especial de fim de ano* para alguns *aposentados e pensionistas do INSS*: a possibilidade de *isentar a parcela* do consignado atual referente ao próximo mês e ainda *receber um valor adicional em conta*, mantendo as parcelas no mesmo valor de hoje. 🎄\n\nPara demonstrar interesse, basta responder *SIM*."}, {"tag": "Pré-aprovado para as festas", "ico": "✅", "raw": "{{NOME}}, tenho uma boa notícia para o seu fim de ano! 🎄\n\nPelo seu bom relacionamento, tem um valor de *crédito consignado pré-aprovado* disponível no seu CPF.\n\nDezembro costuma ter *muitos gastos*: presentes, viagem, ceia e as contas de janeiro. Com o consignado, você organiza tudo com *taxa reduzida*, a partir de *XX% ao mês*, e parcela descontada na folha, que cabe no orçamento. E você só *começa a pagar daqui a XX dias*.\n\nTambém dá para usar para *trocar dívidas mais caras*, como cartão e cheque especial, e começar 2027 mais leve.\n\nVamos simular?"}, {"tag": "Servidor público", "ico": "🏛️", "raw": "{{NOME}}, tudo bem?\n\nComo *servidor público*, você tem acesso a uma das *melhores taxas* de consignado do mercado, e o fim de ano é um ótimo momento para aproveitar. 🏛️\n\n✅ A partir de *XX% ao mês*\n✅ Até *XX* parcelas\n✅ Primeira parcela só *daqui a XX dias*\n✅ Liberação rápida, _sem burocracia_\n\nSeja para as despesas das festas ou para entrar em 2027 com as contas organizadas, deixo tudo pronto para você. Vamos simular?"}, {"tag": "Do plano para a prática", "ico": "🎯", "raw": "{{NOME}}, tudo bem?\n\nSabemos que às vezes a gente planeja e não consegue colocar em prática, seja pela *correria*, pela *falta de recursos* ou porque o fim de ano aperta o orçamento.\n\nPor isso separei uma condição de *crédito consignado* com *taxas muito boas*, a partir de *XX% ao mês*, e você só *começa a pagar daqui a XX dias*.\n\nAssim você organiza as contas agora e tira os planos do papel com tranquilidade.\n\nVamos simular?"}, {"tag": "Trocar gasto caro por parcela leve", "ico": "✨", "raw": "{{NOME}}, tudo bem?\n\nQuando a gente *reduz os custos*, sobra espaço para o que realmente importa. ✨\n\nMuita gente começa o ano pagando juros altos no *cartão* ou no *cheque especial*. Com o *consignado*, dá para trocar essas dívidas por uma parcela mais leve, com uma das *menores taxas do mercado*, a partir de *XX% ao mês*.\n\nE o melhor: a primeira parcela só vem *daqui a XX dias*.\n\nMe confirma por aqui que eu deixo tudo pronto para você."}]}, {"id": "fa2", "nome": "Consórcio de fim de ano", "emoji": "🔑", "familia": "🎄 Fim de Ano", "ord": 2, "scripts": [{"tag": "Sondagem de fim de ano", "ico": "💬", "raw": "{{NOME}}, bom dia! Tudo bem?\n\nTrabalho com *planejamento de aquisição por consórcio*.\n\nNesta época do ano, tenho conversado com muitos clientes que querem *começar 2027 com a compra do imóvel ou do veículo encaminhada*, mas sem entrar em *juros altos* depois de um dezembro cheio de gastos.\n\nVocê já chegou a ouvir falar sobre essa possibilidade?"}, {"tag": "Meta de Ano Novo", "ico": "🎯", "raw": "{{NOME}}, tudo bem?\n\nAno novo chegando, e com ele a lista de metas. 🎯\n\nSe a casa, o carro ou a viagem estão nessa lista, eles cabem num *consórcio* bem planejado: *sem juros*, com parcela a partir de *R$ XX* por mês, do seu jeito.\n\nQue tal virar o ano com esse sonho já em andamento? Me confirme por aqui e eu cuido de todo o resto para você."}, {"tag": "Basta querer", "ico": "💪", "raw": "{{NOME}}, tudo bem?\n\nQuantas vezes a gente planeja comprar a casa, trocar o carro ou fazer aquela reforma, e o plano fica para depois por *falta de tempo* ou de *planejamento*?\n\nA verdade é que, *reduzindo um pouco os gastos*, dá para colocar esse plano em prática. Basta querer. 🎯\n\nCom o *consórcio*, você conquista *sem pagar juros*, com parcelas a partir de *R$ XX* por mês.\n\nVamos montar esse plano juntos?"}, {"tag": "Comece pequeno, conquiste grande", "ico": "🌟", "raw": "{{NOME}}, tudo bem?\n\nTodo grande plano começa com um primeiro passo. 🌟\n\nÀs vezes falta recurso para comprar à vista, e o financiamento pesa com os juros. O *consórcio* é o caminho do meio: você guarda de forma planejada, *sem juros*, e pode ser contemplado a qualquer momento.\n\nSeparei cartas de *R$ XX* com parcelas de *R$ XX por mês*. Cortando alguns gastos do dia a dia, cabe no seu orçamento.\n\nQuer que eu te mostre as opções?"}]}, {"id": "fa3", "nome": "Seguros para as festas", "emoji": "🛡️", "familia": "🎄 Fim de Ano", "ord": 3, "scripts": [{"tag": "Casa vazia nas festas", "ico": "🏠", "raw": "{{NOME}}, vai viajar nas festas? 🏠\n\nÉ nessa época que muita casa fica vazia por alguns dias. Pense no tempo que você levou para conquistar a sua.\n\nO *seguro residencial* protege tudo isso: cobre incêndio, roubo e danos elétricos, e ainda dá assistência de chaveiro, encanador e eletricista quando você precisar.\n\nDeixo uma cobertura sob medida para você viajar tranquilo, a partir de *R$ XX* por mês. Podemos seguir?"}, {"tag": "Vida: presente para a família", "ico": "🎄", "raw": "{{NOME}}, tudo bem?\n\nNo Natal a gente pensa muito em quem ama. 🎄\n\nO *seguro de vida* é um presente que protege a sua família o ano inteiro, e ainda traz *benefícios para você em vida*, com assistências e coberturas para o seu dia a dia.\n\nTudo a partir de *R$ XX* por mês. Vamos começar 2027 com a família protegida?"}]}, {"id": "fa4", "nome": "Capitalização de Ano Novo", "emoji": "🍀", "familia": "🎄 Fim de Ano", "ord": 4, "scripts": [{"tag": "Sorte no Ano Novo", "ico": "🍀", "raw": "{{NOME}}, tudo bem?\n\nAno novo é tempo de renovar a sorte! 🍀\n\nJá pensou em começar 2027 concorrendo a *prêmios de até R$ XX* guardando só *R$ XX por mês* na capitalização?\n\nVocê participa dos *sorteios* e, no final, ainda *resgata o valor guardado*. É uma forma de criar o hábito de guardar e ter a sorte do seu lado o ano inteiro.\n\nMe confirma por aqui que eu te mostro como começar ainda este ano."}]}, {"id": "fa5", "nome": "Recuperação de fim de ano", "emoji": "🤝", "familia": "🎄 Fim de Ano", "ord": 5, "scripts": [{"tag": "Campanha de fim de ano", "ico": "✨", "raw": "{{NOME}}, tudo bem?\n\nEstou entrando em contato porque a sua conta foi *selecionada para a campanha de fim de ano*. São alguns *clientes seletos* para quem liberamos *condições especiais* para regularizar e *começar 2027 no azul*. ✨\n\nComo você sempre teve um ótimo relacionamento, a nossa intenção é regularizar essa pendência e, mais para frente, quem sabe recuperar os seus *pré-aprovados*.\n\nDá para regularizar com uma *entrada de R$ XX*, que pode ser com o seu 13º, e o restante *parcelado em XX vezes*.\n\nMe confirma por aqui que eu já organizo tudo para você."}]}, {"id": "fa6", "nome": "Cartão para o Natal", "emoji": "💳", "familia": "🎄 Fim de Ano", "ord": 6, "scripts": [{"tag": "Compras de Natal", "ico": "🎁", "raw": "{{NOME}}, as compras de Natal já começaram! 🎁\n\nIdentifiquei uma oferta boa para você: um *cartão sem anuidade*, com benefícios de verdade.\n\nDá para *parcelar os presentes*, acumular pontos e acompanhar tudo pelo app, sem pagar mensalidade.\n\nVou cuidar de todo o resto para você. Podemos seguir com isso?"}]}]); } }catch(e){}
+/* Natal e Ano Novo (sazonal): aparecem ate 15/01/2027 e somem sozinhos depois */
+try{ if(new Date()<new Date('2027-01-16T00:00:00-03:00')){ FAM_ORDER.unshift("🎄 Natal","🥂 Ano Novo"); DATA.produtos.push.apply(DATA.produtos,[{"id": "fa1", "nome": "Consignado para as festas", "emoji": "💰", "familia": "🎄 Natal", "ord": 1, "scripts": [{"tag": "Janeiro sem parcela (INSS)", "ico": "🎄", "raw": "{{NOME}}, boa tarde! Tudo bem?\n\nSabemos que *dezembro pesa no orçamento*, com presentes, ceia e as contas de janeiro chegando.\n\nPor isso, temos uma *condição especial de fim de ano* para alguns *aposentados e pensionistas do INSS*: a possibilidade de *isentar a parcela* do consignado atual referente ao próximo mês e ainda *receber um valor adicional em conta*, mantendo as parcelas no mesmo valor de hoje. 🎄\n\nPara demonstrar interesse, basta responder *SIM*."}, {"tag": "Pré-aprovado para as festas", "ico": "✅", "raw": "{{NOME}}, tenho uma boa notícia para o seu fim de ano! 🎄\n\nPelo seu bom relacionamento, tem um valor de *crédito consignado pré-aprovado* disponível no seu CPF.\n\nDezembro costuma ter *muitos gastos*: presentes, viagem, ceia e as contas de janeiro. Com o consignado, você organiza tudo com *taxa reduzida*, a partir de *XX% ao mês*, e parcela descontada na folha, que cabe no orçamento. E você só *começa a pagar daqui a XX dias*.\n\nTambém dá para usar para *trocar dívidas mais caras*, como cartão e cheque especial, e começar 2027 mais leve.\n\nVamos simular?"}, {"tag": "Servidor público", "ico": "🏛️", "raw": "{{NOME}}, tudo bem?\n\nComo *servidor público*, você tem acesso a uma das *melhores taxas* de consignado do mercado, e o fim de ano é um ótimo momento para aproveitar. 🏛️\n\n✅ A partir de *XX% ao mês*\n✅ Até *XX* parcelas\n✅ Primeira parcela só *daqui a XX dias*\n✅ Liberação rápida, _sem burocracia_\n\nSeja para as despesas das festas ou para entrar em 2027 com as contas organizadas, deixo tudo pronto para você. Vamos simular?"}]}, {"id": "fa2", "nome": "Consórcio de fim de ano", "emoji": "🔑", "familia": "🎄 Natal", "ord": 2, "scripts": [{"tag": "Sondagem de fim de ano", "ico": "💬", "raw": "{{NOME}}, bom dia! Tudo bem?\n\nTrabalho com *planejamento de aquisição por consórcio*.\n\nNesta época do ano, tenho conversado com muitos clientes que querem *começar 2027 com a compra do imóvel ou do veículo encaminhada*, mas sem entrar em *juros altos* depois de um dezembro cheio de gastos.\n\nVocê já chegou a ouvir falar sobre essa possibilidade?"}]}, {"id": "fa3", "nome": "Seguros para as festas", "emoji": "🛡️", "familia": "🎄 Natal", "ord": 3, "scripts": [{"tag": "Casa vazia nas festas", "ico": "🏠", "raw": "{{NOME}}, vai viajar nas festas? 🏠\n\nÉ nessa época que muita casa fica vazia por alguns dias. Pense no tempo que você levou para conquistar a sua.\n\nO *seguro residencial* protege tudo isso: cobre incêndio, roubo e danos elétricos, e ainda dá assistência de chaveiro, encanador e eletricista quando você precisar.\n\nDeixo uma cobertura sob medida para você viajar tranquilo, a partir de *R$ XX* por mês. Podemos seguir?"}, {"tag": "Vida: presente para a família", "ico": "🎄", "raw": "{{NOME}}, tudo bem?\n\nNo Natal a gente pensa muito em quem ama. 🎄\n\nO *seguro de vida* é um presente que protege a sua família o ano inteiro, e ainda traz *benefícios para você em vida*, com assistências e coberturas para o seu dia a dia.\n\nTudo a partir de *R$ XX* por mês. Vamos começar 2027 com a família protegida?"}]}, {"id": "fa6", "nome": "Cartão para o Natal", "emoji": "💳", "familia": "🎄 Natal", "ord": 4, "scripts": [{"tag": "Compras de Natal", "ico": "🎁", "raw": "{{NOME}}, as compras de Natal já começaram! 🎁\n\nIdentifiquei uma oferta boa para você: um *cartão sem anuidade*, com benefícios de verdade.\n\nDá para *parcelar os presentes*, acumular pontos e acompanhar tudo pelo app, sem pagar mensalidade.\n\nVou cuidar de todo o resto para você. Podemos seguir com isso?"}]}, {"id": "fa7", "nome": "Consignado: comece 2027 leve", "emoji": "💰", "familia": "🥂 Ano Novo", "ord": 1, "scripts": [{"tag": "Do plano para a prática", "ico": "🎯", "raw": "{{NOME}}, tudo bem?\n\nSabemos que às vezes a gente planeja e não consegue colocar em prática, seja pela *correria*, pela *falta de recursos* ou porque o fim de ano aperta o orçamento.\n\nPor isso separei uma condição de *crédito consignado* com *taxas muito boas*, a partir de *XX% ao mês*, e você só *começa a pagar daqui a XX dias*.\n\nAssim você organiza as contas agora e tira os planos do papel com tranquilidade.\n\nVamos simular?"}, {"tag": "Trocar gasto caro por parcela leve", "ico": "✨", "raw": "{{NOME}}, tudo bem?\n\nQuando a gente *reduz os custos*, sobra espaço para o que realmente importa. ✨\n\nMuita gente começa o ano pagando juros altos no *cartão* ou no *cheque especial*. Com o *consignado*, dá para trocar essas dívidas por uma parcela mais leve, com uma das *menores taxas do mercado*, a partir de *XX% ao mês*.\n\nE o melhor: a primeira parcela só vem *daqui a XX dias*.\n\nMe confirma por aqui que eu deixo tudo pronto para você."}]}, {"id": "fa8", "nome": "Consórcio: metas de 2027", "emoji": "🔑", "familia": "🥂 Ano Novo", "ord": 2, "scripts": [{"tag": "Meta de Ano Novo", "ico": "🎯", "raw": "{{NOME}}, tudo bem?\n\nAno novo chegando, e com ele a lista de metas. 🎯\n\nSe a casa, o carro ou a viagem estão nessa lista, eles cabem num *consórcio* bem planejado: *sem juros*, com parcela a partir de *R$ XX* por mês, do seu jeito.\n\nQue tal virar o ano com esse sonho já em andamento? Me confirme por aqui e eu cuido de todo o resto para você."}, {"tag": "Basta querer", "ico": "💪", "raw": "{{NOME}}, tudo bem?\n\nQuantas vezes a gente planeja comprar a casa, trocar o carro ou fazer aquela reforma, e o plano fica para depois por *falta de tempo* ou de *planejamento*?\n\nA verdade é que, *reduzindo um pouco os gastos*, dá para colocar esse plano em prática. Basta querer. 🎯\n\nCom o *consórcio*, você conquista *sem pagar juros*, com parcelas a partir de *R$ XX* por mês.\n\nVamos montar esse plano juntos?"}, {"tag": "Comece pequeno, conquiste grande", "ico": "🌟", "raw": "{{NOME}}, tudo bem?\n\nTodo grande plano começa com um primeiro passo. 🌟\n\nÀs vezes falta recurso para comprar à vista, e o financiamento pesa com os juros. O *consórcio* é o caminho do meio: você guarda de forma planejada, *sem juros*, e pode ser contemplado a qualquer momento.\n\nSeparei cartas de *R$ XX* com parcelas de *R$ XX por mês*. Cortando alguns gastos do dia a dia, cabe no seu orçamento.\n\nQuer que eu te mostre as opções?"}]}, {"id": "fa4", "nome": "Capitalização de Ano Novo", "emoji": "🍀", "familia": "🥂 Ano Novo", "ord": 3, "scripts": [{"tag": "Sorte no Ano Novo", "ico": "🍀", "raw": "{{NOME}}, tudo bem?\n\nAno novo é tempo de renovar a sorte! 🍀\n\nJá pensou em começar 2027 concorrendo a *prêmios de até R$ XX* guardando só *R$ XX por mês* na capitalização?\n\nVocê participa dos *sorteios* e, no final, ainda *resgata o valor guardado*. É uma forma de criar o hábito de guardar e ter a sorte do seu lado o ano inteiro.\n\nMe confirma por aqui que eu te mostro como começar ainda este ano."}]}, {"id": "fa5", "nome": "Recuperação: 2027 no azul", "emoji": "🤝", "familia": "🥂 Ano Novo", "ord": 4, "scripts": [{"tag": "Campanha de fim de ano", "ico": "✨", "raw": "{{NOME}}, tudo bem?\n\nEstou entrando em contato porque a sua conta foi *selecionada para a campanha de fim de ano*. São alguns *clientes seletos* para quem liberamos *condições especiais* para regularizar e *começar 2027 no azul*. ✨\n\nComo você sempre teve um ótimo relacionamento, a nossa intenção é regularizar essa pendência e, mais para frente, quem sabe recuperar os seus *pré-aprovados*.\n\nDá para regularizar com uma *entrada de R$ XX*, que pode ser com o seu 13º, e o restante *parcelado em XX vezes*.\n\nMe confirma por aqui que eu já organizo tudo para você."}]}]); } }catch(e){}
 const PJ_FAMS=["Contas e Recebimento","Cartões Empresariais","Crédito Empresarial","Investimentos PJ","Câmbio e Exterior","Consórcio Empresarial","Proteção Empresarial","Folha e Relacionamento"];
 /* técnica de venda por ícone (ensina o gerente a usar) */
 const TEC={
@@ -1356,7 +1356,7 @@ function sugAccordion(){
 function famAccordion(fam,items){
   const isApoio=fam==='__apoio__';
   const open=state.openFam===fam;
-  const card=document.createElement('div');card.className='card acc fam-acc'+(open?'':' collapsed');
+  const card=document.createElement('div');card.className='card acc fam-acc'+(open?'':' collapsed');try{card.setAttribute('data-fam',fam);}catch(e){}
   const head=document.createElement('div');head.className='acc-head fam-cover';
   const nome=isApoio?'Material de apoio':fam;
   const sub=isApoio?'técnicas e boas práticas':(items.length+(items.length>1?' produtos':' produto'));
@@ -7377,6 +7377,155 @@ function setVerAluno(on){ window.__verAluno=!!on;
 </html>
 
 </body></html>
+<style>
+/* Categorias sazonais: Natal (vermelho) e Ano Novo (dourado) */
+.fam-acc[data-fam="🎄 Natal"]{border-color:rgba(255,90,95,.45)!important}
+.fam-acc[data-fam="🎄 Natal"]>.fam-cover{background:radial-gradient(120% 160% at 15% -30%,rgba(255,70,80,.48),rgba(180,20,40,.2) 45%,transparent 72%),linear-gradient(135deg,#2a0a10,#3d0d17)!important;position:relative;overflow:hidden;padding-top:22px}
+.fam-acc[data-fam="🎄 Natal"] .fam-name{color:#fff;text-shadow:0 0 12px rgba(255,90,95,.6)}
+.fam-acc[data-fam="🎄 Natal"]>.fam-cover::before{content:"";position:absolute;inset:auto;left:0;right:0;top:2px;height:20px;pointer-events:none;background-image:radial-gradient(circle,#ff4d55 0 3px,transparent 4px), radial-gradient(circle,rgba(255,212,92,.2) 0 3px,transparent 4px), radial-gradient(circle,#2bea84 0 3px,transparent 4px), radial-gradient(circle,rgba(63,210,255,.2) 0 3px,transparent 4px);background-repeat:repeat-x;background-size:64px 14px;background-position:0 0,16px 5px,32px 0,48px 5px;filter:drop-shadow(0 0 5px rgba(255,230,160,.9));animation:ebPisca 1.1s steps(1,end) infinite}
+@keyframes ebPisca{0%{background-image:radial-gradient(circle,#ff4d55 0 3px,transparent 4px), radial-gradient(circle,rgba(255,212,92,.2) 0 3px,transparent 4px), radial-gradient(circle,#2bea84 0 3px,transparent 4px), radial-gradient(circle,rgba(63,210,255,.2) 0 3px,transparent 4px)}50%{background-image:radial-gradient(circle,rgba(255,77,85,.22) 0 3px,transparent 4px), radial-gradient(circle,#ffd45c 0 3px,transparent 4px), radial-gradient(circle,rgba(43,234,132,.2) 0 3px,transparent 4px), radial-gradient(circle,#3fd2ff 0 3px,transparent 4px)}}
+.fam-acc[data-fam="🎄 Natal"]>.fam-cover::after{content:"\2744  \2726  \2744";position:absolute;inset:auto;width:auto;height:auto;background:none;right:50px;top:50%;translate:0 -50%;font-size:20px;letter-spacing:4px;color:#fff;opacity:.4;pointer-events:none;animation:ebFloat 6s ease-in-out infinite}
+.fam-acc[data-fam="🥂 Ano Novo"]{border-color:rgba(245,196,81,.45)!important}
+.fam-acc[data-fam="🥂 Ano Novo"]>.fam-cover{background:radial-gradient(120% 160% at 15% -30%,rgba(245,196,81,.42),rgba(245,196,81,.1) 45%,transparent 72%),linear-gradient(135deg,#0d1020,#171c38)!important;position:relative;overflow:hidden}
+.fam-acc[data-fam="🥂 Ano Novo"] .fam-name{color:#fff;text-shadow:0 0 12px rgba(245,196,81,.6)}
+.fam-acc[data-fam="🥂 Ano Novo"]>.fam-cover::before,.fam-acc[data-fam="🥂 Ano Novo"]>.fam-cover::after{content:"";position:absolute;inset:auto;width:64px;height:64px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--fw) 0 3deg,transparent 3deg 22deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 30%,#000 32% 70%,transparent 72%);mask:radial-gradient(circle,transparent 0 30%,#000 32% 70%,transparent 72%);
+  animation:ebBurst 3.2s cubic-bezier(.19,1,.22,1) infinite;opacity:0}
+.fam-acc[data-fam="🥂 Ano Novo"]>.fam-cover::before{--fw:#f5c451;right:58px;top:8px}
+.fam-acc[data-fam="🥂 Ano Novo"]>.fam-cover::after{--fw:#19c8ff;right:110px;top:30px;width:44px;height:44px;animation-delay:1.4s}
+@keyframes ebTw{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes ebFloat{0%,100%{translate:0 -50%}50%{translate:0 -62%}}
+@keyframes ebBurst{0%{opacity:0;transform:scale(.3)}25%{opacity:.95}70%{opacity:.5;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.fam-acc[data-fam] > .fam-cover::before,.fam-acc[data-fam] > .fam-cover::after{animation:none!important;opacity:.6}}
+</style>
+<style>
+/* Bloco "As mais copiadas" na tela inicial */
+#eb-topcop{margin:18px 0 4px;padding:16px;border-radius:20px;background:#121a1c;border:1px solid #22302d}
+#eb-topcop .tc-h{margin:0}
+#eb-topcop .tc-tg{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font:700 17px/1.2 var(--font-head,Sora),Inter,sans-serif;color:#fff}
+#eb-topcop .tc-tg:focus-visible{outline:2px solid #25e27c;outline-offset:4px;border-radius:8px}
+#eb-topcop .tc-ar{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(37,226,124,.14);border:1px solid rgba(37,226,124,.5);color:#25e27c;font-size:16px;transition:transform .5s cubic-bezier(.19,1,.22,1);animation:ebNudge 2.2s ease-in-out infinite}
+#eb-topcop.open .tc-ar{transform:rotate(180deg);animation:none}
+#eb-topcop .tc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.19,1,.22,1)}
+#eb-topcop.open .tc-body{grid-template-rows:1fr}
+#eb-topcop .tc-in{overflow:hidden;min-height:0}
+#eb-topcop .tc-list{margin-top:12px}
+@keyframes ebNudge{0%,60%,100%{translate:0 0}75%{translate:0 4px}88%{translate:0 -1px}}
+@media (prefers-reduced-motion:reduce){#eb-topcop .tc-ar{animation:none}#eb-topcop .tc-body{transition:none}}
+#eb-topcop .tc-list{display:flex;flex-direction:column;gap:8px}
+#eb-topcop .tc-row{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:background .3s,border-color .3s}
+#eb-topcop .tc-row:hover,#eb-topcop .tc-row:focus-visible{border-color:rgba(37,226,124,.55)}
+#eb-topcop .tc-row.top{background:linear-gradient(90deg,rgba(25,200,255,.14),rgba(37,226,124,.14));border-color:rgba(37,226,124,.55)}
+#eb-topcop .tc-n{font:800 17px/1 var(--font-head,Sora),Inter,sans-serif;width:26px;color:#e6eeeb}
+#eb-topcop .tc-row.top .tc-n{background:linear-gradient(90deg,#19c8ff,#25e27c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#eb-topcop .tc-e{font-size:22px}
+#eb-topcop .tc-nm{flex:1;min-width:0;font:600 15px/1.25 Inter,sans-serif;color:#eef6f2}
+#eb-topcop .tc-go{font:600 13px Inter,sans-serif;color:#25e27c;white-space:nowrap}
+#eb-topcop .tc-ft{font:500 12px/1.4 Inter,sans-serif;color:#7f948d;margin-top:10px;text-align:center}
+/* Animacoes Pacote Leve: 4 textos em sequencia, 8 titulos revelados, 9 blocos que surgem, 13 formas flutuantes, 20 botoes magneticos */
+@keyframes ebRise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes ebMask{from{clip-path:inset(0 0 100% 0);translate:0 12px}to{clip-path:inset(0 0 0 0);translate:0 0}}
+html.eb-anim #hub .hub-logo,html.eb-anim #hub .hub-title,html.eb-anim #hub .hub-tagline,
+html.eb-anim .app-head .hub-logo,html.eb-anim .app-head .hub-title,html.eb-anim .app-head .hub-tagline{animation:ebRise 1s cubic-bezier(.19,1,.22,1) backwards}
+html.eb-anim .hub-title{animation-delay:.12s!important}
+html.eb-anim .hub-tagline{animation-delay:.24s!important}
+html.eb-anim .eb-rv{opacity:0}
+html.eb-anim .eb-rv.in{opacity:1;animation:ebRise 1s cubic-bezier(.19,1,.22,1) backwards;animation-delay:var(--rd,0s)}
+html.eb-anim .eb-mk{clip-path:inset(0 0 100% 0)}
+html.eb-anim .eb-mk.in{clip-path:none;animation:ebMask 1.1s cubic-bezier(.19,1,.22,1) backwards}
+#eb-shapes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+html.eb-anim #eb-shapes.on{display:block}
+#hub>.hub-head,#hub>.hub-wrap,#hub>.fb-wrap,#hub>#eb-home-extras{position:relative;z-index:1}
+#eb-shapes i{position:absolute;border-radius:50%;opacity:.07;animation:ebDrift var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes ebDrift{from{transform:translate(-20vw,0) rotate(0)}to{transform:translate(120vw,-30vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  html.eb-anim .eb-rv,html.eb-anim .eb-mk{opacity:1!important;clip-path:none!important;animation:none!important}
+  html.eb-anim #hub .hub-logo,html.eb-anim #hub .hub-title,html.eb-anim #hub .hub-tagline,html.eb-anim .app-head *{animation:none!important}
+  #eb-shapes i{animation:none}
+}
+</style>
+<script>(function(){
+  "use strict";
+  var io=null;
+  try{ if('IntersectionObserver' in window){ document.documentElement.classList.add('eb-anim'); } }catch(e){}
+  function reveal(el){ el.classList.add('in'); }
+  try{ if(document.documentElement.classList.contains('eb-anim')) io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -6% 0px'}); }catch(e){ io=null; }
+  function watch(el,cls,delay){ if(!el||el._ebw) return; el._ebw=1; if(!io){ return; } el.classList.add(cls); if(delay) el.style.setProperty('--rd',delay+'s'); io.observe(el); setTimeout(function(){ reveal(el); },2600); }
+  function scan(){
+    try{
+      document.querySelectorAll('.hub-sec').forEach(function(el){ watch(el,'eb-mk'); });
+      var mods=document.querySelectorAll('#mods > .mod'); mods.forEach(function(el,i){ watch(el,'eb-rv',(i%2)*0.08+Math.floor(i/2)*0.05); });
+      var tc=document.getElementById('eb-topcop'); if(tc) watch(tc,'eb-rv');
+      magnet();
+    }catch(e){}
+  }
+  /* 13: formas flutuantes discretas no fundo da tela inicial */
+  function shapes(){
+    try{
+      var hub=document.getElementById('hub'); if(!hub||document.getElementById('eb-shapes')) return;
+      var w=document.createElement('div'); w.id='eb-shapes'; w.className='on'; w.setAttribute('aria-hidden','true');
+      var C=['#19c8ff','#25e27c'], h='';
+      for(var i=0;i<5;i++){ var z=60+i*28; h+='<i style="width:'+z+'px;height:'+z+'px;top:'+(18+i*15)+'%;left:0;border:2px solid '+C[i%2]+';--t:'+(46+i*9)+'s;--dl:'+(-i*11)+'s"></i>'; }
+      w.innerHTML=h; hub.insertBefore(w,hub.firstChild);
+    }catch(e){}
+  }
+  /* 20: botoes magneticos, so com mouse */
+  function magnet(){
+    try{
+      if(!window.matchMedia||!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      document.querySelectorAll('.fb-leave,#eb-topcop .tc-row').forEach(function(b){
+        if(b._mag) return; b._mag=1; b.style.transition=(b.style.transition?b.style.transition+',':'')+'translate .6s cubic-bezier(.19,1,.22,1)';
+        b.addEventListener('mousemove',function(ev){ var r=b.getBoundingClientRect(); var x=(ev.clientX-r.left-r.width/2)/r.width, y=(ev.clientY-r.top-r.height/2)/r.height; b.style.translate=(x*8).toFixed(1)+'px '+(y*6).toFixed(1)+'px'; });
+        b.addEventListener('mouseleave',function(){ b.style.translate='0 0'; });
+      });
+    }catch(e){}
+  }
+  /* bloco "As mais copiadas" */
+  var TOP=null, carregando=false;
+  function prodById(id){ try{ return DATA.produtos.find(function(p){ return p.id===id; }); }catch(e){ return null; } }
+  function abrir(p){
+    try{
+      openScripts();
+      state.banco=p.banco||'todas'; state.seg=(typeof famSeg==='function')?famSeg(p.familia):'pf';
+      state.openFam=p.familia; state.open=p.id; render(); if(typeof scrollOpen==='function') scrollOpen();
+      try{ if(window.logEvento) window.logEvento('uso','topcopiadas',p.id); }catch(e){}
+    }catch(e){}
+  }
+  function desenhar(){
+    try{
+      var hub=document.getElementById('hub'), wrap=hub&&hub.querySelector('.hub-wrap'); if(!wrap||!TOP||!TOP.length) return;
+      var old=document.getElementById('eb-topcop'); if(old) old.remove();
+      var box=document.createElement('section'); box.id='eb-topcop'; box.setAttribute('aria-label','Abordagens mais copiadas');
+      var h='<h2 class="tc-h"><button type="button" class="tc-tg" aria-expanded="false" aria-controls="eb-tc-body"><span>🔥 Abordagens mais copiadas</span><span class="tc-ar" aria-hidden="true">▾</span></button></h2><div class="tc-body" id="eb-tc-body"><div class="tc-in"><div class="tc-list">';
+      TOP.forEach(function(p,i){ h+='<button type="button" class="tc-row'+(i===0?' top':'')+'" data-id="'+p.id+'"><span class="tc-n">'+(i+1)+'º</span><span class="tc-e">'+(p.emoji||'')+'</span><span class="tc-nm">'+esc(p.nome)+'</span><span class="tc-go">Abrir ›</span></button>'; });
+      h+='</div><div class="tc-ft">Toque para abrir a abordagem e copiar</div></div></div>';
+      box.innerHTML=h;
+      var tg=box.querySelector('.tc-tg'); tg.onclick=function(){ var on=!box.classList.contains('open'); box.classList.toggle('open',on); tg.setAttribute('aria-expanded',on?'true':'false'); box.querySelectorAll('.tc-row').forEach(function(r){ r.tabIndex=on?0:-1; }); };
+      box.querySelectorAll('.tc-row').forEach(function(r){ r.tabIndex=-1; });
+      box.querySelectorAll('.tc-row').forEach(function(b){ b.onclick=function(){ var p=prodById(b.getAttribute('data-id')); if(p) abrir(p); }; });
+      wrap.insertBefore(box, wrap.firstChild);
+      scan();
+    }catch(e){}
+  }
+  function carregar(){
+    if(TOP){ desenhar(); return; }
+    if(carregando) return; carregando=true;
+    try{
+      var sb=window.EB&&window.EB.sb&&window.EB.sb(); if(!sb){ carregando=false; return; }
+      Promise.resolve(sb.rpc('top_copiadas',{dias:30,lim:3})).then(function(r){
+        carregando=false; if(!r||r.error||!r.data) return;
+        TOP=r.data.map(function(x){ return prodById(x.produto); }).filter(function(p){ return p&&p.scripts&&p.scripts.length; });
+        desenhar();
+      },function(){ carregando=false; });
+    }catch(e){ carregando=false; }
+  }
+  function boot(){ shapes(); scan(); carregar(); }
+  try{ window.addEventListener('eb-auth-ready',function(){ setTimeout(boot,300); }); }catch(e){}
+  /* reaplica quando a tela inicial e redesenhada */
+  try{ var mo=new MutationObserver(function(){ scan(); if(TOP && !document.getElementById('eb-topcop')) desenhar(); }); var go=function(){ var m=document.getElementById('mods'); if(m) mo.observe(m,{childList:true}); }; if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); }catch(e){}
+  window.__ebTop={ desenhar:desenhar, _set:function(ids){ TOP=ids.map(prodById).filter(Boolean); desenhar(); } };
+})();</script>
 <style>
 /* Decoracao de fim de ano (sazonal) */
 html.xmas .hub-head{position:relative;padding-top:46px!important}
