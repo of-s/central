@@ -7516,7 +7516,20 @@ function setVerAluno(on){ window.__verAluno=!!on;
   }
   function close(){ try{ if(ov&&ov.parentNode) ov.parentNode.removeChild(ov); }catch(e){} ov=null; try{ document.body.style.overflow=''; }catch(e){} }
   // dispara quando o aluno entra (enterHub emite eb-auth-ready)
-  try{ window.addEventListener('eb-auth-ready', function(){ try{ bumpAcc(); }catch(e){} setTimeout(start, 700); }); }catch(e){}
+  // reenvia avaliacoes que ficaram guardadas no aparelho quando o salvamento falhou
+  function flushQueue(){
+    var k='eb_csat_q', arr=[], uid=null, sb=null;
+    try{ arr=JSON.parse(localStorage.getItem(k)||'[]')||[]; }catch(e){ arr=[]; }
+    if(!arr.length) return Promise.resolve();
+    try{ uid=window.EB.user().id; sb=window.EB.sb(); }catch(e){ return Promise.resolve(); }
+    var mine=arr.filter(function(r){ return r&&r.user_id===uid; }), others=arr.filter(function(r){ return !(r&&r.user_id===uid); });
+    if(!mine.length||!sb) return Promise.resolve();
+    var left=[];
+    return Promise.all(mine.map(function(r){
+      return Promise.resolve(sb.from('avaliacoes').upsert(r,{onConflict:'user_id,ciclo',ignoreDuplicates:true})).then(function(res){ if(res&&res.error) left.push(r); }, function(){ left.push(r); });
+    })).then(function(){ try{ var rest=others.concat(left); if(rest.length) localStorage.setItem(k,JSON.stringify(rest)); else localStorage.removeItem(k); }catch(e){} });
+  }
+  try{ window.addEventListener('eb-auth-ready', function(){ try{ bumpAcc(); }catch(e){} var go=function(){ setTimeout(start, 700); }; try{ flushQueue().then(go,go); }catch(e){ go(); } }); }catch(e){}
   // reavalia quando a aba volta a ficar visivel
   try{ document.addEventListener('visibilitychange', function(){ if(!document.hidden) start(); }); }catch(e){}
   // exposto para teste
