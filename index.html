@@ -7567,6 +7567,89 @@ html.eb-anim #eb-shapes.on{display:block}
   window.__ebTop={ desenhar:desenhar, _set:function(ids){ TOP=ids.map(function(x){ var a=String(x).split('::'), p=prodById(a[0]); return p?{p:p, ix:+(a[1]||0)}:null; }).filter(Boolean); desenhar(); } };
 })();</script>
 <style>
+/* Natal na tela inicial: gorro no logo, neve e contagem regressiva (sazonal) */
+.xm-hat{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));transform-origin:30% 90%;animation:xmHat 4s ease-in-out infinite}
+@keyframes xmHat{0%,100%{rotate:-16deg}50%{rotate:-10deg}}
+#xm-snow{position:fixed;inset:0;pointer-events:none;z-index:2;display:none}
+.xm-card{position:relative;overflow:hidden;max-width:688px;margin:16px auto 0;border-radius:20px;padding:16px 16px 16px 18px;display:flex;align-items:center;gap:14px;color:#fff;border:1px solid rgba(255,110,110,.45);background:radial-gradient(120% 140% at 0% 0%,rgba(255,80,90,.55),rgba(160,20,40,.25) 50%,transparent 75%),linear-gradient(135deg,#3a0c14,#5a1220);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.xm-card.ano{border-color:rgba(245,196,81,.5);background:radial-gradient(120% 140% at 0% 0%,rgba(245,196,81,.45),rgba(245,196,81,.08) 50%,transparent 75%),linear-gradient(135deg,#0d1020,#1b2142)}
+.xm-wrap{padding:0 16px}
+.xm-num{flex:0 0 auto;width:64px;height:64px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.xm-num b{font:800 26px/1 'Sora',Inter,sans-serif}
+.xm-num small{font:700 9.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:3px}
+.xm-num.emo{font-size:34px}
+.xm-tx{flex:1;min-width:0}
+.xm-tx b{display:block;font:800 16px/1.25 'Sora',Inter,sans-serif}
+.xm-tx span{display:block;font:500 12.5px/1.4 Inter,sans-serif;opacity:.88;margin-top:3px}
+.xm-go{flex:0 0 auto;border:0;border-radius:12px;padding:10px 12px;font:800 12px/1.15 Inter,sans-serif;cursor:pointer;background:#fff;color:#7a1020;max-width:96px}
+.xm-card{padding-top:20px}
+.xm-card.ano .xm-go{color:#1b2142;background:#f5c451}
+.xm-card .xm-orn{position:absolute;top:-2px;width:2px;background:rgba(255,255,255,.35);pointer-events:none}
+.xm-card .xm-orn::after{content:"";position:absolute;left:-7px;bottom:-14px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 40%,rgba(0,0,0,.25));box-shadow:0 0 10px var(--c);animation:xmSw 3s ease-in-out infinite;transform-origin:50% -20px}
+@keyframes xmSw{0%,100%{rotate:-8deg}50%{rotate:8deg}}
+@media (max-width:380px){.xm-go{display:none}}
+@media (prefers-reduced-motion:reduce){.xm-hat,.xm-card .xm-orn::after{animation:none}#xm-snow{display:none!important}}
+</style>
+<script>(function(){
+  "use strict";
+  var FIM=new Date('2027-01-16T00:00:00-03:00'); if(!(new Date()<FIM)) return;
+  var reduz=false; try{ reduz=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  /* 1) gorro de Papai Noel nos logos */
+  var HAT='<svg viewBox="0 0 64 56" width="100%" height="100%"><path d="M8 44 C14 20 30 6 46 8 C54 9 58 16 56 22 C52 18 46 18 42 22 C36 28 34 36 34 44 Z" fill="#d7263d"/><path d="M14 40 C20 22 32 12 44 12" stroke="#ff5a6a" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><rect x="4" y="40" width="36" height="11" rx="5.5" fill="#fff"/><circle cx="57" cy="24" r="6.5" fill="#fff"/></svg>';
+  function chapeus(){
+    try{ document.querySelectorAll('.hub-logo').forEach(function(lg){
+      var head=lg.parentElement; if(!head) return; var h=head.querySelector('.xm-hat[data-for]')&&lg._xmHat; var hat=lg._xmHat;
+      if(!hat){ hat=document.createElement('div'); hat.className='xm-hat'; hat.setAttribute('data-for','1'); hat.setAttribute('aria-hidden','true'); hat.innerHTML=HAT; head.appendChild(hat); lg._xmHat=hat; }
+      var w=Math.max(20,lg.offsetHeight*1.05); hat.style.width=w+'px'; hat.style.height=(w*0.875)+'px';
+      hat.style.left=(lg.offsetLeft-w*0.28)+'px'; hat.style.top=(lg.offsetTop-w*0.62)+'px';
+    }); }catch(e){}
+  }
+  /* 2) neve so na tela inicial */
+  var cv,ctx,fl=[],rodando=false;
+  function hubVis(){ var h=document.getElementById('hub'); return !!(h&&getComputedStyle(h).display!=='none'&&!document.hidden); }
+  function neve(){
+    if(reduz) return;
+    cv=document.createElement('canvas'); cv.id='xm-snow'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv); ctx=cv.getContext('2d');
+    function tam(){ var d=Math.min(2,window.devicePixelRatio||1); cv.width=innerWidth*d; cv.height=innerHeight*d; ctx.setTransform(d,0,0,d,0,0); }
+    tam(); addEventListener('resize',tam);
+    for(var i=0;i<38;i++) fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*1.6,v:.25+Math.random()*.5,o:.25+Math.random()*.35,f:Math.random()*6.28});
+    var ult=0, vis=false;
+    function passo(t){
+      if(t-ult>800){ ult=t; vis=hubVis(); cv.style.display=vis?'block':'none'; }
+      if(vis){ ctx.clearRect(0,0,innerWidth,innerHeight); for(var i=0;i<fl.length;i++){ var p=fl[i]; p.y+=p.v; p.f+=.012; p.x+=Math.sin(p.f)*.35; if(p.y>innerHeight+5){p.y=-5;p.x=Math.random()*innerWidth;} ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fillStyle='rgba(255,255,255,'+p.o+')'; ctx.fill(); } }
+      requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  /* 3) contagem regressiva */
+  function nome(){ try{ var pf=window.EB&&window.EB.profile&&window.EB.profile(); var n=pf&&pf.nome?String(pf.nome).trim().split(/\s+/)[0]:''; return n?n.charAt(0).toUpperCase()+n.slice(1).toLowerCase():''; }catch(e){ return ''; } }
+  function dias(alvo){ var h=new Date(); h.setHours(0,0,0,0); return Math.round((alvo-h)/864e5); }
+  function abrir(fam){ try{ openScripts(); state.banco='todas'; state.seg='pf'; state.openFam=fam; state.open=null; render(); if(typeof scrollOpen==='function') scrollOpen(); }catch(e){} }
+  function cartao(){
+    try{
+      var hub=document.getElementById('hub'), wrap=hub&&hub.querySelector('.hub-wrap'); if(!wrap) return;
+      var old=document.getElementById('xm-wrap'); if(old) old.remove();
+      var hoje=new Date(), ano=hoje.getFullYear(), n=nome(), sau=n?(n+', '):'';
+      var natal=new Date(ano,11,25), virada=new Date(hoje.getMonth()===0?ano:ano+1,0,1);
+      var dn=dias(natal), dv=dias(virada), c={};
+      if(hoje.getMonth()===11 && dn>0){ c={cls:'',num:dn,lab:(dn===1?'dia':'dias'),t:(dn===1?'Falta 1 dia para o Natal!':'Faltam '+dn+' dias para o Natal'),s:'Boas festas'+(n?', '+n:'')+'! Que tal uma abordagem de Natal hoje?',go:'Abordagens de Natal',fam:'🎄 Natal'}; }
+      else if(hoje.getMonth()===11 && dn===0){ c={cls:'',emo:'🎅',t:'Feliz Natal'+(n?', '+n:'')+'!',s:'Que seu Natal seja cheio de paz e alegria. 💚',go:'Abordagens de Natal',fam:'🎄 Natal'}; }
+      else if(hoje.getMonth()===11){ c={cls:'ano',num:dv,lab:(dv===1?'dia':'dias'),t:(dv===1?'Falta 1 dia para 2027!':'Faltam '+dv+' dias para 2027'),s:(n?n+', feche':'Feche')+' o ano batendo meta com as abordagens de Ano Novo.',go:'Abordagens de Ano Novo',fam:'🥂 Ano Novo'}; }
+      else { c={cls:'ano',emo:'🥂',t:'Feliz '+ano+(n?', '+n:'')+'!',s:'Que seja um ano de muitas conquistas. Comece com as abordagens de Ano Novo.',go:'Abordagens de Ano Novo',fam:'🥂 Ano Novo'}; }
+      if(!n && c.s) c.s=c.s.replace(/^, /,'').replace(/^ /,'');
+      var w=document.createElement('div'); w.id='xm-wrap'; w.className='xm-wrap';
+      var orn=''; [['4%',10,'#f5c451'],['84%',12,'#25e27c'],['93%',22,'#ff5a6a']].forEach(function(o){ orn+='<i class="xm-orn" style="left:'+o[0]+';height:'+o[1]+'px;--c:'+(c.cls?'#f5c451':o[2])+'"></i>'; });
+      w.innerHTML='<div class="xm-card '+c.cls+'">'+orn+(c.emo?('<div class="xm-num emo">'+c.emo+'</div>'):('<div class="xm-num"><b>'+c.num+'</b><small>'+c.lab+'</small></div>'))+'<div class="xm-tx"><b>'+c.t+'</b><span>'+c.s+'</span></div><button type="button" class="xm-go">'+c.go+' ›</button></div>';
+      w.querySelector('.xm-go').onclick=function(){ abrir(c.fam); };
+      hub.insertBefore(w, wrap);
+    }catch(e){}
+  }
+  function tudo(){ chapeus(); cartao(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ chapeus(); neve(); }); else { chapeus(); neve(); }
+  try{ window.addEventListener('eb-auth-ready',function(){ setTimeout(tudo,400); }); addEventListener('resize',function(){ setTimeout(chapeus,200); }); }catch(e){}
+  window.__xmNatal={tudo:tudo,chapeus:chapeus,cartao:cartao};
+})();</script>
+<style>
 /* Decoracao de fim de ano (sazonal) */
 html.xmas .hub-head{position:relative;padding-top:46px!important}
 .xmas-lights{position:absolute;left:0;right:0;top:0;height:30px;pointer-events:none;z-index:2}
