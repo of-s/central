@@ -7714,31 +7714,44 @@ html.eb-anim #eb-shapes.on{display:block}
   window.__xmNatal={tudo:tudo,chapeus:chapeus,cartao:cartao};
 })();</script>
 <style>
-/* Decoracao de fim de ano (sazonal) */
-html.xmas .hub-head{position:relative;padding-top:46px!important}
-.xmas-lights{position:absolute;left:0;right:0;top:0;height:30px;pointer-events:none;z-index:2}
-.xmas-lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.xmas-lights i{position:absolute;width:8px;height:12px;margin-left:-4px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 6px 1px var(--c),0 0 14px 2px var(--c);opacity:.95;animation:xmasBlink 2.4s cubic-bezier(.19,1,.22,1) infinite;animation-delay:var(--d)}
-.xmas-lights i::before{content:"";position:absolute;left:2px;top:-3px;width:4px;height:4px;border-radius:1px;background:#4a5a56}
-@keyframes xmasBlink{0%,100%{opacity:.95;filter:brightness(1.1)}50%{opacity:.25;filter:brightness(.6);box-shadow:0 0 2px 0 var(--c)}}
-@media (prefers-reduced-motion:reduce){.xmas-lights i{animation:none;opacity:.9}}
+/* Decoracao de fim de ano (sazonal): fogos de artificio no topo das telas */
+html.xmas .hub-head{position:relative;padding-top:46px!important;overflow:hidden}
+html.xmas .hub-head>*:not(.xm-fogos):not(.xm-hat){position:relative;z-index:1}
+.xm-fogos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 </style>
 <script>(function(){
   try{ if(!(new Date()<new Date('2027-01-16T00:00:00-03:00'))) return; }catch(e){ return; }
-  var CORES=['#ff5a5f','#f5c451','#25e27c','#19c8ff'];
-  function wave(x){ return 7+5*Math.sin(x*Math.PI*2*3); } /* 3 ondas na largura */
-  function build(head){
-    if(!head || head.querySelector('.xmas-lights')) return;
-    var box=document.createElement('div'); box.className='xmas-lights'; box.setAttribute('aria-hidden','true');
-    var n=Math.max(10,Math.round((head.clientWidth||400)/30)), d='', html='';
-    for(var k=0;k<=100;k++){ var x=k/100; d+=(k?'L':'M')+(x*1000).toFixed(1)+' '+wave(x).toFixed(2)+' '; }
-    html+='<svg viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="rgba(200,230,220,.28)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>';
-    for(var j=0;j<n;j++){ var px=(j+0.5)/n; html+='<i style="left:'+(px*100).toFixed(2)+'%;top:'+(wave(px)+1).toFixed(1)+'px;--c:'+CORES[j%4]+';--d:'+(-((j*0.37)%2.4)).toFixed(2)+'s"></i>'; }
-    box.innerHTML=html; head.appendChild(box);
+  var reduz=false; try{ reduz=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var CORES=['#f5c451','#25e27c','#19c8ff','#ff6fae','#ffffff'];
+  var telas=[];
+  function montar(head){
+    if(!head||head.querySelector('.xm-fogos')) return;
+    var cv=document.createElement('canvas'); cv.className='xm-fogos'; cv.setAttribute('aria-hidden','true'); head.insertBefore(cv,head.firstChild);
+    var t={head:head,cv:cv,ctx:cv.getContext('2d'),ps:[],prox:0}; telas.push(t); tam(t);
+    if(reduz){ estatico(t); }
   }
-  function run(){ try{ document.documentElement.classList.add('xmas'); document.querySelectorAll('.hub-head').forEach(build); }catch(e){} }
+  function tam(t){ var d=Math.min(2,window.devicePixelRatio||1), w=t.head.clientWidth||400, h=t.head.clientHeight||120; t.w=w; t.h=h; t.cv.width=w*d; t.cv.height=h*d; t.ctx.setTransform(d,0,0,d,0,0); }
+  function estourar(t){
+    var x=t.w*(0.08+Math.random()*0.84), y=8+Math.random()*16, c=CORES[(Math.random()*CORES.length)|0], n=30+((Math.random()*16)|0);
+    for(var i=0;i<n;i++){ var a=i/n*6.283+Math.random()*.2, v=.8+Math.random()*1.6; t.ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,c:c,r:1.6+Math.random()*1.4}); }
+  }
+  function estatico(t){ var c=t.ctx; c.clearRect(0,0,t.w,t.h); for(var k=0;k<3;k++){ var x=t.w*(0.18+k*0.32), y=22; for(var i=0;i<18;i++){ var a=i/18*6.283; c.beginPath(); c.arc(x+Math.cos(a)*14,y+Math.sin(a)*14,1.4,0,6.283); c.fillStyle=CORES[k]; c.globalAlpha=.7; c.fill(); } } c.globalAlpha=1; }
+  function visivel(el){ return !!(el && el.offsetParent!==null && !document.hidden); }
+  function passo(ts){
+    for(var k=0;k<telas.length;k++){ var t=telas[k]; if(!visivel(t.head)) continue;
+      if(t.w!==t.head.clientWidth||t.h!==t.head.clientHeight) tam(t);
+      if(ts>t.prox){ estourar(t); t.prox=ts+500+Math.random()*700; }
+      var c=t.ctx; c.clearRect(0,0,t.w,t.h);
+      for(var i=t.ps.length-1;i>=0;i--){ var p=t.ps[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.012; p.vx*=.985; p.vy*=.985; p.v-=.02; if(p.v<=0){ t.ps.splice(i,1); continue; }
+        c.globalAlpha=Math.min(1,Math.max(0,p.v)*1.15); c.beginPath(); c.arc(p.x,p.y,p.r,0,6.283); c.fillStyle=p.c; c.shadowColor=p.c; c.shadowBlur=10; c.fill(); }
+      c.globalAlpha=1; c.shadowBlur=0;
+    }
+    requestAnimationFrame(passo);
+  }
+  function run(){ try{ document.documentElement.classList.add('xmas'); document.querySelectorAll('.hub-head').forEach(montar); }catch(e){} }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
-  try{ var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){ document.querySelectorAll('.xmas-lights').forEach(function(b){ b.remove(); }); run(); },300); }); }catch(e){}
+  if(!reduz) requestAnimationFrame(passo);
+  try{ var tt; window.addEventListener('resize',function(){ clearTimeout(tt); tt=setTimeout(function(){ telas.forEach(tam); if(reduz) telas.forEach(estatico); },250); }); }catch(e){}
 })();</script>
 </body></html><script>(function(){function p(e){e.preventDefault();}document.addEventListener('gesturestart',p,{passive:false});document.addEventListener('gesturechange',p,{passive:false});document.addEventListener('gestureend',p,{passive:false});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});})();</script>
 <script>(function(){
