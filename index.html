@@ -4292,7 +4292,7 @@ function setVerAluno(on){ window.__verAluno=!!on;
     try{ loadHomeCfg(); }catch(e){}
     try{ renderSenhaTemp(); }catch(e){}
     try{ setTimeout(checkVagasCidade, 1100); }catch(e){}
-    try{ setTimeout(introCarteirinha, 1000); }catch(e){}
+    /* intro da carteirinha desativada a pedido */
     try{ window.dispatchEvent(new CustomEvent('eb-auth-ready')); }catch(e){}
     try{ if(window.logEvento) window.logEvento('uso','login'); }catch(e){}
     try{ if(window.logAbertura) window.logAbertura(); }catch(e){}
