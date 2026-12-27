@@ -7443,12 +7443,12 @@ function setVerAluno(on){ window.__verAluno=!!on;
   function esc2(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function fmt(t){ return esc2(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>'); }
   function liberar(){ window.__avisoAberto=false; try{ if(window.__csatPoke) setTimeout(window.__csatPoke,600); }catch(e){} }
-  function acao(a){ try{ if(a==='abordagens'&&window.openScripts) openScripts(); else if(a==='cartao'&&window.openCartao) openCartao(); else if(a==='consorcio'&&window.openConsorcio) openConsorcio(); }catch(e){} }
+  function acao(a){ try{ if(a==='abordagens'&&window.openScripts) openScripts(); else if(a==='cartao'&&window.openCartao) openCartao(); else if(a==='consorcio'&&window.openConsorcio) openConsorcio(); else if(a==='vagas'&&window.openVagas) openVagas(); }catch(e){} }
   function mostrar(lista,sb){
     if(!lista.length){ liberar(); return; }
     var av=lista.shift(); window.__avisoAberto=true;
     var ov=document.createElement('div'); ov.className='eb-aviso-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
-    ov.innerHTML='<div class="eb-aviso"><div class="av-ic">🎉</div><span class="av-tag">Sua sugestão foi atendida</span><h2>'+fmt(av.titulo)+'</h2><p>'+fmt(av.texto)+'</p><div class="av-btns">'+(av.acao?('<button type="button" class="av-go">'+esc2(av.botao||'Ver agora')+'</button>'):'')+'<button type="button" class="av-x">'+(av.acao?'Fechar':'Entendi 💚')+'</button></div></div>';
+    var _nov=(av.acao==='vagas'); ov.innerHTML='<div class="eb-aviso"><div class="av-ic">'+(_nov?'📢':'🎉')+'</div><span class="av-tag">'+(_nov?'Novidade no app':'Sua sugestão foi atendida')+'</span><h2>'+fmt(av.titulo)+'</h2><p>'+fmt(av.texto)+'</p><div class="av-btns">'+(av.acao?('<button type="button" class="av-go">'+esc2(av.botao||'Ver agora')+'</button>'):'')+'<button type="button" class="av-x">'+(av.acao?'Fechar':'Entendi 💚')+'</button></div></div>';
     document.body.appendChild(ov);
     function fechar(ir){ try{ sb.from('avisos').update({visto_em:new Date().toISOString()}).eq('id',av.id).then(function(){},function(){}); }catch(e){} try{ ov.remove(); }catch(e){} if(ir) acao(av.acao); if(lista.length) setTimeout(function(){ mostrar(lista,sb); },400); else liberar(); }
     var g=ov.querySelector('.av-go'); if(g) g.onclick=function(){ fechar(true); };
